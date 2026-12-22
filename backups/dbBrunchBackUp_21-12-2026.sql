@@ -37,7 +37,7 @@ CREATE TABLE `Expenses` (
   KEY `IX_Expenses_ProveedorId` (`ProveedorId`),
   CONSTRAINT `Expenses_ibfk_1` FOREIGN KEY (`PaymentMethodId`) REFERENCES `PaymentMethods` (`Id`),
   CONSTRAINT `Expenses_ibfk_2` FOREIGN KEY (`ProveedorId`) REFERENCES `Proveedores` (`Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30310;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=60310;
 
 
 -- Brunch.Insumos-schema.sql
@@ -71,7 +71,7 @@ CREATE TABLE `ItemCompra` (
   KEY `IX_ItemCompra_ItemId` (`ItemId`),
   CONSTRAINT `ItemCompra_ibfk_1` FOREIGN KEY (`GastoId`) REFERENCES `Expenses` (`Id`),
   CONSTRAINT `ItemCompra_ibfk_2` FOREIGN KEY (`ItemId`) REFERENCES `Items` (`Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30405;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=60405;
 
 
 -- Brunch.Items-schema.sql
@@ -115,7 +115,7 @@ CREATE TABLE `ItemSale` (
   KEY `IX_ItemSale_SaleId` (`SaleId`),
   CONSTRAINT `ItemSale_ibfk_1` FOREIGN KEY (`ItemId`) REFERENCES `Items` (`Id`),
   CONSTRAINT `ItemSale_ibfk_2` FOREIGN KEY (`SaleId`) REFERENCES `Sale` (`Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=42441;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=132441;
 
 
 -- Brunch.ItemType-schema.sql
@@ -151,7 +151,7 @@ CREATE TABLE `Pagos` (
   KEY `IX_Pagos_MetodoPagoId` (`MetodoPagoId`),
   CONSTRAINT `Pagos_ibfk_1` FOREIGN KEY (`MetodoPagoId`) REFERENCES `PaymentMethods` (`Id`),
   CONSTRAINT `Pagos_ibfk_2` FOREIGN KEY (`IdVenta`) REFERENCES `Sale` (`Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=36420;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=126420;
 
 
 -- Brunch.PaymentMethods-schema.sql
@@ -250,7 +250,7 @@ CREATE TABLE `Sale` (
   PRIMARY KEY (`Id`) /*T![clustered_index] CLUSTERED */,
   KEY `IX_Sale_PaymentMethodId` (`PaymentMethodId`),
   CONSTRAINT `Sale_ibfk_1` FOREIGN KEY (`PaymentMethodId`) REFERENCES `PaymentMethods` (`Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=36401;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=126401;
 
 
 -- Brunch.Usuarios-schema.sql
@@ -13414,7 +13414,6 @@ INSERT INTO `ItemSale` VALUES
 (12442,32,6401,1,55.00),
 (12443,42,6401,1,55.00),
 (12444,74,6401,1,65.00),
-(12445,20,6402,1,65.00),
 (12446,74,6403,1,65.00),
 (12447,65,6404,2,211.07),
 (12448,225,6404,2,-17.27),
@@ -13423,7 +13422,15 @@ INSERT INTO `ItemSale` VALUES
 (12451,81,6406,1,75.00),
 (12452,32,6406,1,55.00),
 (12453,79,6407,2,150.00),
-(12454,12,6407,2,110.00);
+(12454,12,6407,2,110.00),
+(12455,21,6408,1,94.98),
+(12456,210,6408,1,23.99),
+(12457,35,6409,1,90.00),
+(12458,25,6410,2,189.96),
+(12460,12,6412,1,52.77),
+(12461,18,6412,1,62.36),
+(72441,64,66401,1,75.00),
+(102441,20,96401,1,62.36);
 
 
 -- Brunch.ItemType.000000000.sql
@@ -19738,12 +19745,17 @@ INSERT INTO `Pagos` VALUES
 (6418,6399,373.0000,1),
 (6419,6400,220.6658,2),
 (6420,6401,255.0000,1),
-(6421,6402,65.0000,1),
 (6422,6403,65.0000,1),
 (6423,6404,193.8021,2),
 (6424,6405,220.0000,1),
 (6425,6406,130.0000,1),
-(6426,6407,260.0000,1);
+(6426,6407,260.0000,1),
+(6427,6408,118.9676,2),
+(6428,6409,90.0000,1),
+(6429,6410,189.9645,2),
+(6431,6412,115.1300,2),
+(66420,66401,75.0000,1),
+(96420,96401,62.3620,2);
 
 
 -- Brunch.PaymentMethods.000000000.sql
@@ -26057,12 +26069,17 @@ INSERT INTO `Sale` VALUES
 (6399,1,373.00,'',0,'',1,'2026-12-19 12:24:29',NULL,'Normal'),
 (6400,2,230.00,'',0,'',1,'2026-12-19 13:42:33',NULL,'Normal'),
 (6401,1,255.00,'',0,'',1,'2026-12-21 09:49:09',NULL,'Normal'),
-(6402,1,65.00,'',0,'',1,'2026-12-21 09:49:39',NULL,'Normal'),
 (6403,1,65.00,'',0,'',1,'2026-12-21 09:50:41',NULL,'Normal'),
 (6404,2,202.00,'',0,'',1,'2026-12-21 09:51:02',NULL,'Normal'),
 (6405,1,220.00,'',0,'',1,'2026-12-21 09:51:21',NULL,'Normal'),
 (6406,1,130.00,'',0,'',1,'2026-12-21 09:51:44',NULL,'Normal'),
-(6407,1,260.00,'',0,'',1,'2026-12-21 10:20:51',NULL,'Normal');
+(6407,1,260.00,'',0,'',1,'2026-12-21 10:20:51',NULL,'Normal'),
+(6408,2,124.00,'',0,'',1,'2026-12-21 10:28:36',NULL,'Normal'),
+(6409,1,90.00,'',0,'',1,'2026-12-21 10:59:13',NULL,'Normal'),
+(6410,2,198.00,'',0,'',1,'2026-12-21 11:38:05',NULL,'Normal'),
+(6412,2,120.00,'',0,'',1,'2026-12-21 11:59:43',NULL,'Normal'),
+(66401,1,75.00,'',0,'',1,'2026-12-21 14:26:30',NULL,'Normal'),
+(96401,2,65.00,'',0,'',1,'2026-12-21 15:00:10',NULL,'Normal');
 
 
 -- Brunch.Usuarios.000000000.sql
